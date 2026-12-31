@@ -31,25 +31,156 @@ input[type=time]{appearance:none;-webkit-appearance:none;display:block;width:100
 input::-webkit-date-and-time-value{text-align:left;min-width:0}
 .row{flex-wrap:wrap}#fields{gap:14px 12px}footer,#offline{font-size:12px;color:#9bb2c1}
 @media(max-width:355px){main{padding-inline:10px}h1{font-size:17px}#clock{font-size:21px}nav label{font-size:14px}}
+[hidden]{display:none!important}
+:root{color-scheme:dark}
+body{background:radial-gradient(ellipse at 80% 0,#234252,transparent 560px),#101e2e}
+h1{font-weight:600}header{gap:6px}
+nav{margin:6px 0 14px;border-radius:16px;background:#10233280;padding:2px 5px}
+h2{display:flex;align-items:center;justify-content:space-between;font-size:17px;font-weight:600;gap:5px}
+h2 small,#hint,summary small,.none small,.total small{font-size:12px;font-weight:400;letter-spacing:0;color:#a6bac7;margin:0}
+section h2:before{content:"";width:4px;height:16px;background:#83d4c2;border-radius:5px;margin-right:3px}
+section h2 small{margin-left:auto}
+.morning h2:before{background:#f8d595}
+#pad button,#morning #bwake{min-height:76px;border-radius:16px;padding:11px 14px}
+#pad #bphone{grid-column:1/-1;display:flex;align-items:center;gap:15px;min-height:58px}
+#bphone time{margin:0 28px 0 auto}#pad #bphone:after{top:50%;transform:translateY(-50%)}
+#pad #skip{min-height:44px}
+#todayFields{margin:10px 0 20px;border:0;background:#1b3042;border-radius:17px;padding:0 14px}
+#todayFields[open]{padding-bottom:16px}
+#todayFields summary{font-size:15px}
+#todayFields label,#morning label,.none,.rating{font-size:14px;color:#dbe6ec;min-width:0}
+#todayFields .grid,#morning{gap:13px 10px}
+#morning #bwake{grid-column:1/-1;background:#3e415c;display:flex;align-items:center;gap:10px;border:0;min-height:56px;font-size:17px}
+#bwake time{margin-left:auto;font-size:15px;color:#d4dfec}
+#bwake:after{content:'＋';color:#d4dfec}#bwake.done:after{content:'✓'}
+#bwake.done time,#bwake.done:after{color:#ffdf9c}
+#energy{grid-column:1/-1;grid-row:3}
+.total{display:flex;flex-direction:column;justify-content:space-between;padding-left:10px}
+.total output{color:#f8d595;display:flex;align-items:center;min-height:46px;font-weight:500}
+#legacy:empty,#saved:empty{display:none}
+#saved{display:block;color:#a6d9ce;font-size:12px;text-align:right}
+.rating>span{display:flex;gap:4px;align-items:baseline;flex-wrap:wrap;justify-content:space-between}
+.rating small{font-size:11px;color:#acbdc8}
+.rating button,.none button,input[type=time]{margin-top:5px;min-height:46px;border-radius:14px;width:100%;padding:9px;font-size:16px}
+.rating button{display:flex;justify-content:space-between;align-items:center;color:#c1d3dd}
+.rating button:after{content:"⌄";line-height:1;color:#9fc1d1;transform:translateY(-3px)}
+.rating button.chosen{color:#ffdfa5}
+.none{display:flex;flex-direction:column;justify-content:space-between}
+.none button{font-size:14px;padding:6px;background:#1d3c48;color:#bddecf}
+.none button:before{content:"○ ";font-size:14px}
+.none button[aria-pressed=true]{background:#285854;border-color:#75b6a4}
+.none button[aria-pressed=true]:before{content:"✓ "}
+#rateBox{border-radius:24px;padding:14px;width:min(90%,360px);max-height:85dvh}
+#rateBox button{border-radius:13px;width:100%;margin:3px 0;text-align:left;padding:10px 16px}
+#rateBox button[aria-pressed=true]{background:#ffdfa5;color:#142639}
+#rateBox h2{margin:3px 5px 10px}
+#rateBox #closeRate{text-align:center;background:transparent}
+#rateBox form{margin:0}
+#syncInfo,#updateInfo{font-size:13px}
+#updateInfo{display:block;margin:8px 0}
+#sync,#checkUpdate,#applyUpdate{padding:8px 13px;font-size:14px}
+#sync{color:#c1e8da}
+.morning{margin-bottom:14px}
+#summary{font-size:13px}
+@media(max-width:438px){#todayFields .rating{grid-column:1/-1}#hint{font-size:11px}#todayFields{padding-inline:10px}}
+@media(max-width:350px){.none button{font-size:12px}h2{flex-wrap:wrap}#hint{max-width:64%}}
+nav{display:grid;grid-template-columns:52px 44px minmax(0,1fr) 44px 52px;gap:0;position:relative;align-items:center}
+#prev{grid-column:2}#dateText{grid-column:3;font-size:16px;white-space:nowrap;border-radius:14px;text-align:center;min-width:0;padding:0}
+#dateText[aria-expanded=true]{background:#305569;color:#fbdea8}
+#calendar,.opts{position:absolute;background:#193143;border:1px solid #405e72;box-shadow:0 14px 32px #05121f99;padding:8px;border-radius:20px;z-index:10}
+#calendar{width:min(100%,348px);left:50%;transform:translateX(-50%);top:calc(100% + 6px);z-index:30}
+#calendar .row{padding-inline:5px;font-size:15px}
+#dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+#dates small{font-size:12px;padding:6px 0}
+#dates button{position:relative;font-size:15px;min-width:0;min-height:38px;padding:2px;border-radius:12px}
+#dates .today{color:#93dfcb;background:#284d55}
+#dates button[aria-pressed=true],.opts button[aria-pressed=true]{background:#ffdea5;color:#172b3d}
+#dates .recorded:after{content:'';position:absolute;bottom:3px;left:calc(50% - 2px);background:currentColor;width:4px;height:4px;border-radius:50%}
+#step{border-radius:16px;background:#273e48;border:1px solid #43575a;margin:0 0 13px;padding:11px 15px;overflow-wrap:anywhere;white-space:pre-wrap}
+#step small{display:block;color:#ffdc9e;font-size:12px;margin-bottom:3px}
+#step small:before{content:'✦';margin-right:6px}
+#early,#todayFields{margin:10px 0;padding:0 14px;border:0;border-radius:16px;background:#1c3345}
+#early{background:#193842}
+#early[open],#todayFields[open]{padding-bottom:14px}
+.extra summary{font-size:15px;min-height:49px;gap:10px}
+.extra summary small{font-size:13px;color:#b2c7d0}
+#late button,#morning #bwake{grid-column:auto;display:block;text-align:left;position:relative;min-height:82px;background:#30445c;border-radius:16px;border:0;font-size:17px;padding:12px 14px}
+#late button:nth-child(n+3){background:#413f5e}
+#late time,#morning #bwake time{display:block;font-size:14px;color:#cedce7;margin:4px 0 0}
+#late button:after,#morning #bwake:after{position:absolute;right:11px;top:11px;content:'＋';color:#b2c9d8}
+#late button.done:after,#morning #bwake.done:after{content:'✓';color:#ffde9d}
+#late .done time,#morning #bwake.done time{color:#ffde9d;font-weight:600}
+.morning{margin:20px 0 12px;padding-top:18px;border-top:1px solid #385163}
+#morning #bwake{background:#324757}
+#energy{grid-row:auto;grid-column:auto;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between}
+.total{display:flex;flex-direction:row;margin-top:10px;padding:9px 14px;align-items:center;background:#1e3548;border-radius:15px;gap:5px;font-size:14px;color:#bed1db}
+.total output{min-height:30px;font-size:16px}
+.rating{position:relative}
+.rating>span{gap:1px 5px}
+.rating .pick{font-size:16px}
+.rating .pick[aria-expanded=true]{border-color:#94c9c0}
+.opts{width:100%;left:0;top:calc(100% + 4px);padding:5px;border-radius:17px;display:grid;gap:3px;scroll-margin-bottom:12px}
+.opts button{margin:0;min-height:40px;border:0;border-radius:12px;justify-content:center;font-size:15px;background:#243f53;color:#e0eef4}
+.opts button:after{display:none}
+.opts button:last-child{font-size:14px}
+#offline{display:block;text-align:center;margin:10px 0}
+@media(max-width:360px){nav{grid-template-columns:44px 38px minmax(0,1fr) 38px 44px;padding:1px}#now{padding:2px}#dateText{font-size:14px}#late button,#morning #bwake{padding:10px;font-size:16px}#late button:after{right:7px}}
+#morning .total{margin:0;display:flex;align-items:stretch;justify-content:flex-start;flex-direction:column;background:transparent;padding:0;gap:0;min-width:0;font-size:14px;color:#dbe6ec}
+#morning .total output{border-radius:14px;background:#1b3143;display:flex;align-items:center;justify-content:center;padding:5px;margin-top:5px;min-height:46px;font-size:clamp(14px,4vw,16px);color:#ffdc9e;text-align:center}
+#morning label{display:flex;flex-direction:column}
+#legacy:not(:empty){display:block;margin-top:10px;font-size:12px}
+section h2{justify-content:flex-start;gap:5px;margin:0 0 10px}
+#morning #bwake{padding-right:29px;font-size:clamp(14px,4.25vw,17px)}
 </style><main>
-<header><h1>☾ 晚安随手记</h1><button id="undo" aria-label="撤销上次操作" disabled><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 6 6v2"/></svg></button><span id="clock"></span></header>
-<small id="hint"></small>
+<header><h1>☾ 晚安随手记</h1><button title="撤销上次操作" id="undo" aria-label="撤销上次操作" disabled><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 6 6v2"/></svg></button><span id="clock"></span></header>
+
 <div id="warn">若看到这行字一直没消失，请用支持 JavaScript 的浏览器打开，文件预览无法记录。</div>
-<div id="pad" class="grid"></div>
+
 <span id="notice" role="status"></span>
-<nav><button id="prev" aria-label="前一天">‹</button><label><span id="dateText"></span><input type="date" id="day" aria-label="夜晚日期"></label><button id="next" aria-label="后一天">›</button><button id="now">当前</button></nav>
+<nav>
+<button id="prev" aria-label="前一天">‹</button>
+<button id="dateText" aria-expanded="false" aria-controls="calendar"></button>
+<button id="next" aria-label="后一天">›</button>
+<button id="now">今日</button>
+<div id="calendar" hidden>
+<div class="row"><button id="older" aria-label="上个月">‹</button><strong id="month"></strong><button id="newer" aria-label="下个月">›</button></div>
+<div id="dates"></div>
+</div>
+</nav>
+<aside id="step" hidden><small id="stepLabel">今天的第一小步</small><div id="stepText"></div></aside>
+<section>
+<h2>当天记录</h2>
+<div id="pad" class="grid"></div>
+<details id="early" class="extra"><summary>当天补充 <small>自由时间、咖啡因</small></summary>
+<div class="grid">
+<label>自由时间开始<input type="time" id="frest"></label>
+<label>自由时间结束<input type="time" id="ffinish"></label>
+<label>最后咖啡因<input type="time" id="ftea"></label>
+<div class="none"><small id="coffeeState">不填默认无</small><button id="noTea" aria-pressed="false">当前未摄入</button></div>
+</div></details>
+<div class="grid" id="late"></div>
+<details id="todayFields" class="extra"><summary>当天补充 <small>睡前评分、记录</small></summary>
+<div class="grid"><div id="excite"></div><div id="joy"></div></div>
+<label>舍不得停的原因<textarea id="reason" rows="1"></textarea></label>
+<label>明天的第一小步<textarea id="plan" rows="2" placeholder="比如，打开文档，读完最后一段"></textarea></label>
+</details>
+</section>
+<section class="morning">
+<h2>次日补记</h2>
+<div class="grid" id="morning"><div id="energy"></div>
+<label>实际入睡<input type="time" id="fsleep"></label>
+<div class="total"><span id="durationLabel">实际睡眠时长</span><output id="total"></output></div></div>
+<small id="legacy"></small>
+</section>
 <p id="summary"></p>
+<small id="saved" role="status"></small>
 <div class="row" style="margin-bottom:10px"><small id="syncInfo" role="status" style="flex:1">Google 表格 · 本期 28 天</small><button id="sync">设置同步</button></div>
-<details><summary><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>次日感受与补记</summary><div class="grid" id="fields"></div>
-<label>舍不得停的原因<textarea id="reason" rows="1"></textarea></label><label>明天从哪继续？<textarea id="plan" rows="1"></textarea></label>
-<button id="save" class="yes">保存补记</button><small id="saved" role="status"></small>
-<p>时长按小时和分钟填，例如 6 小时 33 分填 06:33。手表数据需自己填入。</p></details>
-<details><summary><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v15H3zM7 3v5m10-5v5M3 11h18"/></svg>历史记录</summary><div id="list"></div></details>
+<details><summary>历史记录</summary><div id="list"></div></details>
 <details id="settings"><summary><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18M8 3v4m8 3v4m-8 3v4"/></svg>备份与设置</summary>
 <p>只存在当前浏览器和设备。换设备、移动文件或清除数据前，先导出备份。</p>
 <div class="row"><button id="backup">备份全部</button><button id="restore">导入备份</button><button id="csv">导出 CSV</button></div><input id="file" type="file" accept=".json" hidden><p id="info" role="status"></p>
 <details id="pairing"><summary>Google 表格同步</summary>
-<p>仅同步 2026/12/27 至 2027/01/23 的 B 至 O 列。空白不删除表格内容。标记未午睡会写入 0，清除先前同步的午睡结束时间。冲突保留表格原值。</p>
+<p>仅同步 2026/12/27 至 2027/01/23 的 B 至 O 列。新版脚本另同步 U 列心理下班。空白不删除表格内容。标记未午睡会写入 0，清除先前同步的午睡结束时间。冲突保留表格原值。未摄入咖啡因时不会清除表格已有时间。</p>
 <label>本人部署的 Google 脚本网址<input type="url" id="endpoint" autocomplete="off" placeholder="https://script.google.com/…/exec"></label>
 <label>配对码<input type="password" id="secret" autocomplete="off"></label>
 <p id="pairMsg"></p><div class="row"><button id="linkSync">保存配对</button><button id="unlink">断开配对</button></div>
@@ -59,13 +190,13 @@ input::-webkit-date-and-time-value{text-align:left;min-width:0}
 <div class="row"><button id="single">复制这一晚</button><button id="batch">复制本期全部</button></div>
 <p id="copyMsg" role="status"></p><textarea hidden readonly id="manual"></textarea><p>旧版直接粘贴方式。选好日期，复制后粘贴到「每晚」对应行的 B 列，会覆盖 B 至 O，包括空格。已有内容的行建议只补缺项。</p>
 <button id="export">复制旧版横行</button>　<a hidden id="openSheet" target="_blank" rel="noreferrer">打开表格 ↗</a><p>表格网址仅存在本机，不随备份导出。留空保存即可移除。</p><input type="url" id="sheet" autocomplete="off" placeholder="粘贴 Google 表格链接" aria-label="私人表格网址"><button id="bindSheet">保存网址</button><small id="result" role="status"></small><textarea id="copybox" readonly hidden></textarea><small id="copied"></small></details></details>
-<details><summary><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-10v.5"/></svg>使用说明</summary><p>每天中午 12 点换到新的一晚。凌晨和早晨的记录算在前一晚。点日期可以跳转补记，点「当前」返回。</p><p>点「没午睡」会清除该晚的午睡时间，误点后可立即用顶部箭头撤销。之后点午睡卡片会重新计时。</p><p>未午睡在表格中记作 0 分钟，未记录留空。每次更新前建议备份全部记录。</p></details>
-<footer>今天到这里就好。<span id="local"></span></footer><small id="offline" data-release="1.1.1" role="status">正在准备离线使用…</small></main>
+<details><summary><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-10v.5"/></svg>使用说明</summary><p>每天中午 12 点换到新的一晚。时长按实际入睡到起床的间隔自动计算，不扣除夜里醒来的时间。咖啡因不填默认无。凌晨和早晨的记录算在前一晚。点日期可以跳转补记，点「今日」返回。</p><p>点「没午睡」会清除该晚的午睡时间，误点后可立即用顶部箭头撤销。之后点午睡卡片会重新计时。</p><p>未午睡在表格中记作 0 分钟，未记录留空。每次更新前建议备份全部记录。</p></details>
+<div style="text-align:center;margin-top:14px"><button id="checkUpdate">手动检查更新</button><button class="yes" id="applyUpdate" hidden>立即更新</button><small role="status" id="updateInfo"></small></div><footer>今天到这里就好。<span id="local"></span></footer><small id="offline" data-release="1.1.3" role="status">正在准备离线使用…</small></main>
 <dialog id="edit"><form id="form"><h2 id="title"></h2><small id="sub"></small><input type="time" required id="editTime"><div class="row"><button type="button" id="remove">清除</button><button type="button" id="cancel">取消</button><button class="yes">保存</button></div></form></dialog>
 <script>
 const $=id=>document.getElementById(id),z=n=>String(n).padStart(2,'0'),date=d=>[d.getFullYear(),z(d.getMonth()+1),z(d.getDate())].join('-'),hm=d=>z(d.getHours())+':'+z(d.getMinutes()),shift=(s,n)=>{let d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return date(d)},mins=s=>Number(s.slice(0,2))*60+Number(s.slice(3)),diff=(a,b)=>(mins(b)-mins(a)+1440)%1440
 function night(d=new Date()){return shift(date(d),d.getHours()<12?-1:0)}
-const buttons={nap:'午睡开始',end:'午睡结束',tired:'感到困',bed:'决定去睡',phone:'放下手机',wake:'早晨起床'},fields={...buttons,sleep:'实际入睡',duration:'睡了多久',joy:'独处满足感',energy:'次日精神',excite:'睡前兴奋度',tea:'最后咖啡因',rest:'自由时间开始',finish:'自由时间结束',off:'正式下班'},ratings=['joy','energy','excite'],key='goodnight.v1'
+const buttons={nap:'午睡开始',end:'午睡结束',tired:'感到困',off:'心理下班',bed:'决定去睡',phone:'放下手机',wake:'次日起床时间'},fields={...buttons,sleep:'实际入睡',duration:'睡了多久',joy:'独处满足度',energy:'次日精神',excite:'睡前兴奋度',tea:'最后咖啡因',rest:'自由时间开始',finish:'自由时间结束'},ratings=['joy','energy','excite'],key='goodnight.v1'
 let data={},follow=true,selected=night(),last=null,editing='',dirty=false,safe=true
 function warning(){safe=false;$('warn').hidden=false;$('warn').textContent='本环境无法安全保存。关闭前请导出备份，否则新记录会丢失。';$('local').textContent='临时记录'}
 // 未来的同步适配器可在此接入。记录与本机偏好分开存储。
@@ -73,45 +204,157 @@ const records={load:()=>JSON.parse(localStorage.getItem(key)||'{}'),save:value=>
 try{data=records.load();records.save(data);$('warn').hidden=true;$('local').textContent='本机保存'}catch{warning()}
 function store(){if(safe)try{records.save(data)}catch{warning()}}
 function nap(r){return r.noNap?0: r.nap&&r.end&&mins(r.end)>=mins(r.nap)?mins(r.end)-mins(r.nap):''}
-function row(r){return [r.phone,r.sleep,r.duration,r.joy,r.energy,r.wake,nap(r),r.end,r.reason,r.tired,r.bed,r.excite,r.tea,r.plan].map(x=>String(x??'').replace(/[\n\t\r]+/g,' ').replace(/^[=+@-]/,"'$&"))}
+function row(r){return [r.phone,r.sleep,duration(r),r.joy,r.energy,r.wake,nap(r),r.end,r.reason,r.tired,r.bed,r.excite,r.tea,r.plan].map(x=>String(x??'').replace(/[\n\t\r]+/g,' ').replace(/^[=+@-]/,"'$&"))}
 function set(k,v){let r=data[selected]||{};last={day:selected,r:{...r}}
+if(k==='tea'&&v)delete r.noTea
+if(k==='noTea'&&v)delete r.tea
 if(k==='noNap'&&v){delete r.nap;delete r.end}
 if((k==='nap'||k==='end')&&v)delete r.noNap
-if(v)r[k]=v;else delete r[k];data[selected]=r;store();render();$('notice').textContent=k==='noNap'?(v?'已标记未午睡':'已取消标记'):fields[k]+' · '+(v||'已清除')}
+if(v)r[k]=v;else delete r[k];data[selected]=r;store();render();$('notice').textContent=k==='noNap'?(v?'已标记未午睡':'已取消标记'):(k==='noTea'?'咖啡因':fields[k])+' · '+(v||'已清除')}
 const skip=document.createElement('button')
 skip.id='skip'
 skip.onclick=()=>{saveFields();tick();set('noNap',!data[selected]?.noNap)}
-for(let [k,l] of Object.entries(fields)){
-if(k in buttons){let b=document.createElement('button');b.id='b'+k;b.innerHTML=l+'<time></time>';b.onclick=()=>tap(k);$('pad').append(b);if(k==='end')$('pad').append(skip);continue}
-let label=document.createElement('label');label.innerHTML=l+(ratings.includes(k)?'<select id="f'+k+'"><option value="">未填</option>'+[1,2,3,4,5].map(i=>'<option>'+i+'</option>').join('')+'</select>':'<input type="time" id="f'+k+'">');$('fields').append(label)}
+for(const [k,l] of Object.entries(buttons)){
+ const b=document.createElement('button')
+ b.id='b'+k;b.innerHTML=l+'<time></time>';b.onclick=()=>tap(k)
+ if(k==='wake')$('morning').prepend(b);else (['nap','end'].includes(k)?$('pad'):$('late')).append(b)
+ if(k==='end')$('pad').append(skip)
+}
+const ratingHints={joy:'1 不满足 · 5 很满足',excite:'1 平静 · 5 很兴奋',energy:'1 很困 · 5 精神好'}
+
+let monthCursor,activeRating=null
+function closeMenus(){
+ if(activeRating){
+  $('opts'+activeRating).hidden=true
+  $('f'+activeRating).setAttribute('aria-expanded','false')
+  activeRating=null
+ }
+ $('calendar').hidden=true
+ $('dateText').setAttribute('aria-expanded','false')
+}
+function paintMonth(){
+ const list=$('dates')
+ list.replaceChildren()
+ const y=monthCursor.getFullYear(),m=monthCursor.getMonth()
+ $('month').textContent=y+'年 '+(m+1)+'月'
+ for(const letter of '一二三四五六日'){
+  const s=document.createElement('small');s.textContent=letter;list.append(s)
+ }
+ const start=(monthCursor.getDay()+6)%7
+ const n=new Date(y,m+1,0).getDate()
+ for(let j=1;j<=n;j++){
+  const d=date(new Date(y,m,j,12)),b=document.createElement('button')
+  b.textContent=j
+  if(j===1)b.style.gridColumnStart=start+1
+  b.setAttribute('aria-label',d)
+  b.setAttribute('aria-pressed',String(d===selected))
+  if(d===date(new Date()))b.classList.add('today')
+  if(Object.keys(data[d]||{}).length)b.classList.add('recorded')
+  b.onclick=()=>{closeMenus();go(d)}
+  list.append(b)
+ }
+}
+$('dateText').onclick=()=>{
+ const show=$('calendar').hidden
+ closeMenus()
+ if(!show)return
+ monthCursor=new Date(selected.slice(0,7)+'-01T12:00:00')
+ paintMonth();$('calendar').hidden=false;$('dateText').setAttribute('aria-expanded','true')
+}
+for(const [id,inc] of [['older',-1],['newer',1]])$(id).onclick=()=>{monthCursor.setMonth(monthCursor.getMonth()+inc);paintMonth()}
+document.addEventListener('click',e=>{if(!e.target.closest('#calendar,#dateText,.rating'))closeMenus()})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()})
+for(const k of ratings){
+ const area=$(k)
+ area.className='rating'
+ area.innerHTML='<span>'+fields[k]+'<small>'+ratingHints[k]+'</small></span><button class="pick" id="f'+k+'" aria-expanded="false" aria-controls="opts'+k+'"></button><div class="opts" id="opts'+k+'" hidden></div>'
+ const pick=$('f'+k),opts=$('opts'+k)
+ pick.onclick=()=>{
+  const show=opts.hidden
+  closeMenus()
+  if(!show)return
+  activeRating=k
+  opts.replaceChildren()
+  for(const v of ['1','2','3','4','5','']){
+   const b=document.createElement('button')
+   b.textContent=v||'清除评分'
+   b.setAttribute('aria-pressed',String((data[selected]?.[k]||'')===v))
+   b.onclick=()=>{closeMenus();set(k,v);pick.focus({preventScroll:true})}
+   opts.append(b)
+  }
+  opts.hidden=false;pick.setAttribute('aria-expanded','true')
+  opts.scrollIntoView({block:'nearest'})
+ }
+}
+function showStep(now=new Date()){
+ const morning=follow&&now.getHours()<12&&(now.getHours()>=5||!!data[selected]?.wake)
+ const from=morning?selected:shift(selected,-1)
+ const note=(data[from]?.plan||'').trim()
+ $('step').hidden=!note
+ $('stepText').textContent=note
+ $('stepLabel').textContent=follow?'今天的第一小步':'这天的第一小步'
+}
+function calculated(r){
+ const start=r.sleep
+ if(!start||!r.wake)return ''
+ const n=diff(start,r.wake)
+ return n?z(Math.floor(n/60))+':'+z(n%60):''
+}
+function duration(r){return calculated(r)||r.duration||''}
+function refreshExtra(r){
+ const t=calculated(r)
+ $('durationLabel').textContent='实际睡眠时长'
+ $('total').textContent=t?Number(t.slice(0,2))+' 小时 '+Number(t.slice(3))+' 分':(r.sleep)&&r.wake?'请核对时间':r.sleep?'待记录起床':r.wake?'待填入睡':'自动计算'
+$('legacy').textContent=r.duration?'旧版手填时长 '+r.duration+'（已保留）':''
+ $('noTea').setAttribute('aria-pressed',String(!!r.noTea))
+ $('coffeeState').textContent=r.noTea?'已确认':r.tea?'已记录时间':'不填默认无'
+}
+$('noTea').onclick=()=>set('noTea',!data[selected]?.noTea)
+for(const k of ['sleep','tea','rest','finish']){
+ const el=$('f'+k)
+ el.onchange=()=>{if((data[selected]?.[k]||'')!==el.value)set(k,el.value)}
+}
+for(const k of ['reason','plan']){
+ const el=$(k)
+ el.oninput=()=>{
+   const r=data[selected]||{}
+   if(!dirty)last={day:selected,r:{...r}}
+   if(el.value)r[k]=el.value;else delete r[k]
+   data[selected]=r;dirty=true;store();$('undo').disabled=false
+ }
+ el.onblur=()=>{if(dirty)render()}
+}
+function saveFields(){dirty=false}
 function render(){
-let r=data[selected]||{};$('day').value=selected;$('undo').disabled=!last;$('notice').textContent='';$('saved').textContent='';$('copybox').hidden=true;$('copied').textContent=''
+let r=data[selected]||{};closeMenus();showStep();$('undo').disabled=!last;$('notice').textContent='';$('saved').textContent='';$('copybox').hidden=true;$('copied').textContent=''
 skip.setAttribute('aria-pressed',String(!!r.noNap))
 skip.textContent=(selected===date(new Date())?'今天':'当天')+'没午睡'
 $('pad').classList.toggle('skipped',!!r.noNap)
 $('dateText').textContent=new Date(selected+'T12:00:00').toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'short'})
-for(let k in fields){if(!(k in buttons))$('f'+k).value=r[k]||'';else {let b=$('b'+k);b.classList.toggle('done',!!r[k]);b.lastChild.textContent=r[k]||(r.noNap&&['nap','end'].includes(k)?'未午睡':follow?'点按记录':'补填时间')}}
+refreshExtra(r)
+for(const k in fields){
+ if(k==='duration')continue
+ if(k in buttons){
+  const b=$('b'+k)
+  b.classList.toggle('done',!!r[k])
+  b.lastChild.textContent=r[k]||(r.noNap&&['nap','end'].includes(k)?'未午睡':follow?'点按记录':'补填时间')
+ }else if(ratings.includes(k)){
+  const b=$('f'+k)
+  b.textContent=r[k]||'未填'
+  b.setAttribute('aria-label',fields[k]+' '+b.textContent)
+  b.classList.toggle('chosen',!!r[k])
+ }else $('f'+k).value=r[k]||''
+}
 for(let k of ['reason','plan'])$(k).value=r[k]||''
-$('hint').textContent=follow?'点一下记现在，再点一次修改。':'正在补记 '+selected+' 晚，点按钮可选时间。'
-$('hint').classList.toggle('past',!follow)
 let stats=[];if(!r.noNap&&nap(r)!=='')stats.push('午睡 '+nap(r)+' 分钟');else if(r.nap)stats.push(r.end?'请核对午睡起止时间':'午睡从 '+r.nap+' 开始')
 for(let [a,b,l] of [['tired','bed','困到决定'],['bed','phone','决定到放下'],['phone','sleep','放下到睡着']])if(r[a]&&r[b]&&diff(r[a],r[b])<=720)stats.push(l+' '+diff(r[a],r[b])+' 分钟')
 $('summary').textContent=stats.join(' · ');$('list').replaceChildren();for(let d of Object.keys(data).sort().reverse()){if(!Object.keys(data[d]).length)continue;let b=document.createElement('button');b.textContent=d;b.onclick=()=>go(d);$('list').append(b)}dirty=false}
 
-function saveFields(){if(!dirty)return;last={day:selected,r:{...data[selected]}};let r={...data[selected]}
-for(let k in fields){
- if(k in buttons)continue
- const v=$('f'+k).value
- if(v)r[k]=v;else delete r[k]
-}
-delete r.reason;delete r.plan;for(let k of ['reason','plan'])if($(k).value)r[k]=$(k).value;data[selected]=r;store();dirty=false;$('undo').disabled=false}
-for(let el of document.querySelectorAll('label input,label select,label textarea'))el.oninput=()=>{dirty=true;$('saved').textContent=' 待保存'}
-$('save').onclick=()=>{saveFields();render();$('saved').textContent=safe?' 已保存':' 本次有效'}
 function go(d,auto=false){saveFields();selected=d||night();follow=auto||selected===night();render()}
-$('day').onchange=e=>go(e.target.value);$('prev').onclick=()=>go(shift(selected,-1));$('next').onclick=()=>go(shift(selected,1));$('now').onclick=()=>go(night(),true)
-function tick(){let d=new Date();$('clock').textContent=hm(d);if(follow&&night(d)!==selected&&!$('edit').open&&!dirty)go(night(d),true)}
+$('prev').onclick=()=>go(shift(selected,-1));$('next').onclick=()=>go(shift(selected,1));$('now').onclick=()=>go(night(),true)
+function tick(){let d=new Date();showStep(d);$('clock').textContent=hm(d);if(follow&&night(d)!==selected&&!$('edit').open&&!activeRating&&$('calendar').hidden&&!dirty)go(night(d),true)}
 function tap(k){saveFields();tick();let v=data[selected]?.[k];if(!v&&follow)return set(k,hm(new Date()))
-editing=k;$('title').textContent=fields[k];$('sub').textContent=selected+' 晚 · '+(v?'修改时间':'补填时间');$('editTime').value=v||'';$('remove').disabled=!v;$('edit').showModal()}
+editing=k;$('title').textContent=fields[k];$('sub').textContent=(k==='wake'?shift(selected,1)+' 早晨':selected+' 晚')+' · '+(v?'修改时间':'补填时间');$('editTime').value=v||'';$('remove').disabled=!v;$('edit').showModal()}
 $('form').onsubmit=e=>{e.preventDefault();$('edit').close();set(editing,$('editTime').value)}
 $('remove').onclick=()=>{$('edit').close();set(editing,'')};$('cancel').onclick=()=>$('edit').close()
 $('undo').onclick=()=>{if(dirty)saveFields();if(!last)return;let undo=last;last=null;data[undo.day]=undo.r;selected=undo.day;follow=selected===night();store();render();$('notice').textContent='已撤销上次操作'}
@@ -120,15 +363,18 @@ $('backup').onclick=()=>{saveFields();download(JSON.stringify({version:1,data}),
 $('restore').onclick=()=>$('file').click()
 $('file').onchange=async e=>{try{saveFields();let obj=JSON.parse(await e.target.files[0].text());if(obj.version!==1||!obj.data||Array.isArray(obj.data)||typeof obj.data!=='object')throw Error()
 for(let [d,r] of Object.entries(obj.data)){if(!/^\d{4}-\d\d-\d\d$/.test(d)||!r||typeof r!=='object'||Array.isArray(r))throw Error();for(let [k,v] of Object.entries(r)){
+if(k==='noTea'){if(v!==true||r.tea)throw Error();continue}
 if(k==='noNap'){if(v!==true||r.nap||r.end)throw Error();continue}
 if(typeof v!=='string'||(!['reason','plan'].includes(k)&&(!Object.hasOwn(fields,k)||!(ratings.includes(k)?/^[1-5]$/:/^([01]\d|2[0-3]):[0-5]\d$/).test(v))))throw Error()}}
 if(confirm('合并备份？相同时间项保留本机现有记录。')){for(let d in obj.data){
  const local=data[d]||{}, merged={...obj.data[d],...local}
  if(local.noNap){delete merged.nap;delete merged.end}
  else if(local.nap||local.end)delete merged.noNap
+ if(local.noTea)delete merged.tea
+ else if(local.tea)delete merged.noTea
  data[d]=merged
 }last=null;store();render();$('info').textContent=safe?'备份已合并':'仅临时合并，请保留备份'}}catch{$('info').textContent='无法读取，请选择本页导出的 JSON 备份。'}e.target.value=''}
-$('csv').onclick=()=>{saveFields();let rows=[['夜晚日期','最后放手机','入睡','夜间时长','独处满足感','次日精神','起床','午睡分钟','午睡结束','原因','第一次困','决定去睡','兴奋度','咖啡因','明天继续','午睡开始','自由开始','自由结束','下班','午睡状态']];for(let d of Object.keys(data).sort()){let r=data[d];if(Object.keys(r).length)rows.push([d,...row(r),r.nap,r.rest,r.finish,r.off,r.noNap?'未午睡':r.nap&&r.end?'已午睡':r.nap||r.end?'时间不完整':'未记录'])}download('\ufeff'+rows.map(a=>a.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv;charset=utf-8','csv')}
+$('csv').onclick=()=>{saveFields();let rows=[['夜晚日期','最后放手机','入睡','夜间时长（自动计算）','独处满足度','次日精神','次日起床时间','午睡分钟','午睡结束','原因','第一次困','决定去睡','兴奋度','咖啡因','明天的第一小步','午睡开始','自由开始','自由结束','心理下班','午睡状态','咖啡因状态','旧版手填时长']];for(let d of Object.keys(data).sort()){let r=data[d];if(Object.keys(r).length)rows.push([d,...row(r),r.nap,r.rest,r.finish,r.off,r.noNap?'未午睡':r.nap&&r.end?'已午睡':r.nap||r.end?'时间不完整':'未记录',r.tea?'已摄入':r.noTea?'当天未摄入':'无（默认）',r.duration])}download('\ufeff'+rows.map(a=>a.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv;charset=utf-8','csv')}
 $('export').onclick=async()=>{saveFields();let s=row(data[selected]||{}).join('\t');if(!s.trim())return $('copied').textContent='这晚还没有可复制的记录。';try{await navigator.clipboard.writeText(s);$('copied').textContent='已复制 '+selected+' 晚'}catch{let b=$('copybox');b.hidden=false;b.value=s;b.focus();b.select();$('copied').textContent=document.execCommand('copy')?'已复制':'请手动复制框内全部内容'}}
 window.addEventListener('pagehide',saveFields);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveFields();else {tick();if(!dirty&&!$('edit').open)render()}})
 render();tick();setInterval(tick,10000)
@@ -164,6 +410,8 @@ function payload(all){
   if(!Object.keys(r).length)continue
   if(date<first||date>finalDay){skipped++;continue}
   for(const k of ['phone','sleep','duration','joy','energy','wake','reason','tired','bed','excite','tea','plan'])if(r[k])item[k]=r[k]
+  if(r.off)item.off=r.off
+  if(duration(r))item.duration=duration(r)
   if(nap(r)!==''){item.minutes=nap(r);if(r.end)item.end=r.end}
   else if(r.nap||r.end)skipped++
   if(Object.keys(item).length>1)nights.push(item)
@@ -231,18 +479,64 @@ async function quick(all){
 $('batch').onclick=()=>quick(true)
 $('single').onclick=()=>quick(false)
 
-const statusLine=$('offline'),unavailable='离线未就绪，请联网后重新打开'
-statusLine.textContent='v1.1.1 · '+unavailable
-if('serviceWorker' in navigator){
- const sw=navigator.serviceWorker
- function check(){sw.controller?.postMessage('check')}
- sw.addEventListener('message',e=>{
-   if(e.source!==sw.controller||!e.data?.version)return
-   statusLine.textContent=!e.data.ready?unavailable:e.data.version===statusLine.dataset.release?'v'+e.data.version+' · 离线已就绪':'新版已准备好，关闭后重新打开即可使用'
- })
- sw.addEventListener('controllerchange',check)
- sw.ready.then(check)
- sw.register('./sw.js',{updateViaCache:'none'}).catch(()=>{})
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()})
+const statusLine=$('offline'),release=statusLine.dataset.release,sw=navigator.serviceWorker
+const report=t=>$('updateInfo').textContent=t
+let registration,checking=false,prepared=false,lastCheck=0
+function readyVersion(version){
+ if(version.localeCompare(release,'en',{numeric:true})<=0)return
+ prepared=true;$('checkUpdate').hidden=true
+ $('applyUpdate').hidden=false
+ report('v'+version+' 已备好，点「立即更新」重新加载。')
 }
+function offlineCheck(){sw?.controller?.postMessage('check')}
+async function checkVersion(){
+ if(checking)return
+ if(!sw)return report('请从已部署的 HTTPS 网址检查更新。')
+ if(prepared)return
+ checking=true;lastCheck=Date.now();$('checkUpdate').disabled=true
+ report('正在检查版本…')
+ try{
+  if(!navigator.onLine)throw Error('当前离线')
+  registration=registration||await sw.register('./sw.js',{updateViaCache:'none'})
+  const target=await fetch('./sw.js?release='+Date.now(),{cache:'no-store'})
+  if(!target.ok)throw Error('无法连接更新服务')
+  const remote=(await target.text()).match(/version='([0-9.]+)'/)?.[1]
+  if(!remote)throw Error('无法识别版本')
+  if(!registration.installing)await registration.update()
+  const worker=registration.installing||registration.waiting||registration.active
+  if(worker&&worker.state!=='activated'){
+   await new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>reject(Error('下载超时')),25000)
+    function changed(){
+     if(!['activated','redundant'].includes(worker.state))return
+     clearTimeout(timer);worker.removeEventListener('statechange',changed)
+     if(worker.state==='activated')resolve();else reject(Error('新版资源未完整下载'))
+    }
+    worker.addEventListener('statechange',changed);changed()
+   })
+  }
+  if(!prepared)report(remote===release?'已是最新版 v'+release:'发现 v'+remote+'，等待安装。若未更新请稍后重试。')
+  offlineCheck()
+ }catch(err){
+  if(!prepared)report((navigator.onLine?err.message:'当前离线')+'，已保留当前版本。')
+ }finally{checking=false;$('checkUpdate').disabled=false}
+}
+$('checkUpdate').onclick=checkVersion
+$('applyUpdate').onclick=()=>{
+ if(!safe)return report('本机保存异常，请先导出备份。')
+ if($('edit').open||activeRating||$('sync').disabled)return report('请先完成当前操作。')
+ saveFields();location.reload()
+}
+if(sw){
+ sw.addEventListener('message',e=>{
+  if(e.source!==sw.controller||!e.data?.version)return
+  statusLine.textContent='v'+release+(e.data.ready?' · 离线已就绪':' · 离线未就绪')
+  if(e.data.ready)readyVersion(e.data.version)
+ })
+ sw.addEventListener('controllerchange',offlineCheck)
+ sw.ready.then(offlineCheck)
+ window.addEventListener('online',checkVersion)
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){offlineCheck();if(Date.now()-lastCheck>300000)checkVersion()}})
+ offlineCheck();checkVersion()
+}else statusLine.textContent='v'+release+' · 此环境不支持离线安装'
 </script></html>
