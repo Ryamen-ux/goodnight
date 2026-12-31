@@ -1,5 +1,5 @@
 // 每次发布请同时更新这里和 index.html 中的版本号。仅清理本应用的旧缓存。
-const prefix='night:'+self.registration.scope+':', version='1.1.3', current=prefix+version
+const prefix='night:'+self.registration.scope+':', version='1.1.4', current=prefix+version
 const files=['index.html','manifest.webmanifest','180.png','192.png','512.png'].map(p=>new URL(p,self.registration.scope).href)
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(current)
